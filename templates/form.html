@@ -1,0 +1,97 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulário de Entrada do Modelo</title>
+  <link rel="stylesheet" href="{% static 'css/form.css' %}">
+</head>
+<body>
+  <div class="card">
+    <header>Modelo de Preço de Imóveis</header>
+    <form id="modelo-form" method="post">
+      {% csrf_token %}
+      <div class="grid">
+        <div class="field">
+          <label for="area">Área (ft²)</label>
+          <input type="number" id="area" name="area" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="bedrooms">Quartos</label>
+          <input type="number" id="bedrooms" name="bedrooms" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="bathrooms">Banheiros</label>
+          <input type="number" id="bathrooms" name="bathrooms" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="stories">Pavimentos</label>
+          <input type="number" id="stories" name="stories" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="mainroad">Via principal</label>
+          <select id="mainroad" name="mainroad" required>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="guestroom">Quarto de hóspedes</label>
+          <select id="guestroom" name="guestroom" required>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="basement">Porão</label>
+          <select id="basement" name="basement" required>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="hotwaterheating">Aquecimento de água</label>
+          <select id="hotwaterheating" name="hotwaterheating" required>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="airconditioning">Ar condicionado</label>
+          <select id="airconditioning" name="airconditioning" required>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="parking">Vagas</label>
+          <input type="number" id="parking" name="parking" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label for="prefarea">Área preferencial</label>
+          <select id="prefarea" name="prefarea" required>
+            <option value="yes">Sim</option>
+            <option value="no">Não</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="furnishingstatus">Mobiliado</label>
+          <select id="furnishingstatus" name="furnishingstatus" required>
+            <option value="furnished">Mobiliado</option>
+            <option value="semi-furnished">Semi-mobiliado</option>
+            <option value="unfurnished">Sem mobília</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Enviar</button>
+        <button type="reset" class="btn btn-secondary">Limpar</button>
+      </div>
+    </form>
+    <div id="resultado" class="resultado" aria-live="polite"></div>
+  </div>
+
+  <script src="{% static 'js/form.js' %}"></script>
+</body>
+</html>
